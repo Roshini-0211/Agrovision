@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agro AI — Farmer Open Page & Smart Advisory Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+  <!-- TOP HEADER BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Toggle Menu">☰</button>
+      <div class="logo-box">
+        <span class="logo-icon">🌾</span>
+        <div>
+          <strong>Agro AI</strong>
+          <small data-i18n="app_subtitle">Smart Kisan Companion</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="farmer-context-strip">
+      <span class="context-pill">👨‍🌾 <strong id="hdrFarmerName">Farmer</strong></span>
+      <span class="context-pill">📍 <span id="hdrDistrict">Pune, Maharashtra</span></span>
+      <span class="context-pill soil-badge">🌱 <span id="hdrSoilType">Black Cotton</span></span>
+      <span class="context-pill">📐 <span id="hdrLandArea">4.0</span> Acres</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="contrastToggleBtn" class="btn btn-outline btn-sm" onclick="toggleHighContrast()" title="Outdoor Sunlight High-Contrast Mode">
+        ☀️ <span data-i18n="sunlight_mode">Sunlight Mode</span>
+      </button>
+
+      <select id="topLangSelect" class="lang-select" onchange="changeAppLanguage(this.value)" aria-label="Select Language">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+        <option value="mr">मराठी</option>
+      </select>
+
+      <button class="btn btn-danger btn-sm" onclick="logoutFarmer()">
+        🚪 <span data-i18n="logout">Logout</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- SIDEBAR NAVIGATION (9 MANDATORY MENUS) -->
+    <aside id="sidebar" class="sidebar">
+      <nav class="nav-menu">
+        <button class="nav-item active" data-section="sec-open-page" onclick="navigateTo('sec-open-page')">
+          🏡 <span data-i18n="nav_open_page">Open Page (Dashboard)</span>
+        </button>
+        <button class="nav-item" data-section="sec-chatbot" onclick="navigateTo('sec-chatbot')">
+          🤖 <span data-i18n="nav_chatbot">AI Chatbot (AgroBot)</span>
+        </button>
+        <button class="nav-item" data-section="sec-disease" onclick="navigateTo('sec-disease')">
+          🔬 <span data-i18n="nav_disease">Disease Detector &amp; Graphs</span>
+        </button>
+        <button class="nav-item" data-section="sec-prices" onclick="navigateTo('sec-prices')">
+          📊 <span data-i18n="nav_prices">Crop Count &amp; Mandi Prices</span>
+        </button>
+        <button class="nav-item" data-section="sec-weather-profit" onclick="navigateTo('sec-weather-profit')">
+          🌦️ <span data-i18n="nav_weather">Weather Profit Advisor</span>
+        </button>
+        <button class="nav-item" data-section="sec-fertilizer" onclick="navigateTo('sec-fertilizer')">
+          🧪 <span data-i18n="nav_fertilizer">Soil &amp; Fertilizer Calculator</span>
+        </button>
+        <button class="nav-item" data-section="sec-schemes" onclick="navigateTo('sec-schemes')">
+          🏛️ <span data-i18n="nav_schemes">Govt Schemes &amp; Insurance</span>
+        </button>
+        <button class="nav-item" data-section="sec-help" onclick="navigateTo('sec-help')">
+          📘 <span data-i18n="nav_help">Help Menu (Step-by-Step)</span>
+        </button>
+        <button class="nav-item" data-section="sec-settings" onclick="navigateTo('sec-settings')">
+          ⚙️ <span data-i18n="nav_settings">Settings &amp; Language</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-mic-card">
+        <p><strong data-i18n="voice_ready">Voice Assistant Ready</strong></p>
+        <small data-i18n="voice_hint">Tap mic &amp; say "Open crop prices" or ask any farming question.</small>
+        <button class="btn btn-primary btn-full btn-sm" onclick="startGlobalVoiceAssistant()">
+          🎙️ <span data-i18n="speak_now">Speak Now</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="main-content">
+      <!-- KPI SUMMARY STRIP (ALWAYS VISIBLE ON TOP) -->
+      <section class="kpi-strip">
+        <div class="kpi-card" onclick="navigateTo('sec-prices')">
+          <span class="kpi-label" data-i18n="kpi_crops">Total Crops Tracked</span>
+          <strong class="kpi-value" id="kpiCropCount">14 Crops</strong>
+          <small class="kpi-sub">Live Mandi &amp; Govt MSP</small>
+        </div>
+        <div class="kpi-card" onclick="navigateTo('sec-weather-profit')">
+          <span class="kpi-label" data-i18n="kpi_profit_crop">Highest Profit Crop Now</span>
+          <strong class="kpi-value text-green" id="kpiTopCrop">Soybean (₹48,500/ac)</strong>
+          <small class="kpi-sub">Based on current weather</small>
+        </div>
+        <div class="kpi-card" onclick="navigateTo('sec-weather-profit')">
+          <span class="kpi-label" data-i18n="kpi_weather">Today's Weather Summary</span>
+          <strong class="kpi-value" id="kpiWeather">29°C | 68% RH | 110mm</strong>
+          <small class="kpi-sub">Favorable Kharif/Rabi Window</small>
+        </div>
+        <div class="kpi-card" onclick="navigateTo('sec-chatbot')">
+          <span class="kpi-label" data-i18n="kpi_bot_status">AgroBot &amp; Mic Status</span>
+          <strong class="kpi-value text-green" id="kpiMicStatus">● Online (EN/HI/MR)</strong>
+          <small class="kpi-sub">Voice + Photo AI Ready</small>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MENU 1: OPEN PAGE (DASHBOARD OVERVIEW)
+           ========================================================= -->
+      <section id="sec-open-page" class="content-section active">
+        <div class="section-header">
+          <h2 data-i18n="open_page_title">🏡 Farmer Open Page — Complete Farm Control Center</h2>
+          <p data-i18n="open_page_desc">Tap any module card below or use the microphone button at the bottom-right for hands-free navigation.</p>
+        </div>
+
+        <div class="quick-grid">
+          <div class="feature-card" onclick="navigateTo('sec-chatbot')">
+            <div class="fc-icon">🤖</div>
+            <h3 data-i18n="nav_chatbot">AI Chatbot (AgroBot)</h3>
+            <p>Ask farming questions by typing, speaking via microphone, or capturing/uploading a crop photo inside chat.</p>
+            <span class="fc-link">Open AgroBot →</span>
+          </div>
+
+          <div class="feature-card" onclick="navigateTo('sec-disease')">
+            <div class="fc-icon">🔬</div>
+            <h3 data-i18n="nav_disease">Disease Detector &amp; Graphs</h3>
+            <p>Capture live front/back camera or upload leaf photo to detect blight, rust, or wilt with organic/chemical cures and Chart.js graphs.</p>
+            <span class="fc-link">Scan Leaf Photo →</span>
+          </div>
+
+          <div class="feature-card" onclick="navigateTo('sec-prices')">
+            <div class="fc-icon">📊</div>
+            <h3 data-i18n="nav_prices">Crop Count &amp; Mandi Prices</h3>
+            <p>View live total crop count, Mandi vs Govt MSP comparison badges, and calculate harvest earnings.</p>
+            <span class="fc-link">Check Mandi Rates →</span>
+          </div>
+
+          <div class="feature-card" onclick="navigateTo('sec-weather-profit')">
+            <div class="fc-icon">🌦️</div>
+            <h3 data-i18n="nav_weather">Weather Profit Advisor</h3>
+            <p>Enter temperature, rainfall &amp; humidity to discover which crop yields the highest net profit per acre.</p>
+            <span class="fc-link">Predict Highest Profit →</span>
+          </div>
+
+          <div class="feature-card" onclick="navigateTo('sec-fertilizer')">
+            <div class="fc-icon">🧪</div>
+            <h3 data-i18n="nav_fertilizer">Soil &amp; Fertilizer Calculator</h3>
+            <p>Compute exact Urea (45kg), DAP (50kg), and MOP (50kg) bags needed per acre and total input cost.</p>
+            <span class="fc-link">Calculate Bags →</span>
+          </div>
+
+          <div class="feature-card" onclick="navigateTo('sec-schemes')">
+            <div class="fc-icon">🏛️</div>
+            <h3 data-i18n="nav_schemes">Govt Schemes &amp; Insurance</h3>
+            <p>Explore PM-KISAN, PMFBY Crop Insurance, KCC, and run a 3-click eligibility check.</p>
+            <span class="fc-link">Check Schemes →</span>
+          </div>
+
+          <div class="feature-card" onclick="navigateTo('sec-help')">
+            <div class="fc-icon">📘</div>
+            <h3 data-i18n="nav_help">Help Menu (Step-by-Step)</h3>
+            <p>Read clear, numbered step-by-step instructions for every menu, graph, and voice command.</p>
+            <span class="fc-link">Read Guide →</span>
+          </div>
+
+          <div class="feature-card" onclick="navigateTo('sec-settings')">
+            <div class="fc-icon">⚙️</div>
+            <h3 data-i18n="nav_settings">Settings &amp; Language</h3>
+            <p>Switch interface between English, हिंदी, and मराठी, or update your farm land area and soil profile.</p>
+            <span class="fc-link">Open Settings →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MENU 2: AI CHATBOT (AGROBOT - TEXT + MIC + FRONT/BACK CAMERA + TTS)
+           ========================================================= -->
+      <section id="sec-chatbot" class="content-section hidden">
+        <div class="section-header">
+          <h2 data-i18n="nav_chatbot">🤖 AgroBot — Multilingual AI Farming Assistant</h2>
+          <p>Type a question, tap the microphone to speak, or snap/attach a leaf photo for instant diagnosis inside chat.</p>
+        </div>
+
+        <div class="chat-container card">
+          <div class="chat-chips">
+            <button class="chip" onclick="sendSuggestionChip('Which crop gives the highest profit right now?')">
+              💰 Which crop gives the highest profit now?
+            </button>
+            <button class="chip" onclick="sendSuggestionChip('What is today\'s Soybean and Wheat price vs MSP?')">
+              📈 Today's Soybean &amp; Wheat price?
+            </button>
+            <button class="chip" onclick="sendSuggestionChip('How to cure Tomato Early Blight organically and chemically?')">
+              🍅 How to cure Tomato Leaf Blight?
+            </button>
+            <button class="chip" onclick="sendSuggestionChip('Check PM-KISAN and PMFBY crop insurance eligibility')">
+              🏛️ Check PM-KISAN &amp; PMFBY eligibility
+            </button>
+          </div>
+
+          <div id="chatMessages" class="chat-messages">
+            <div class="chat-msg bot">
+              <div class="msg-bubble">
+                <strong>AgroBot:</strong> Namaste! I am your AI agricultural advisor. Ask me about crop diseases, mandi prices, weather-based profitable crops, fertilizer bags, or government schemes in English, हिंदी, or मराठी.
+                <div class="msg-actions">
+                  <button class="btn-speak" onclick="speakText(this.parentElement.parentElement.innerText)">🔊 Read Aloud</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIVE CAMERA PREVIEW BOX FOR AGROBOT CHAT (FRONT & BACK) -->
+          <div id="chatCameraContainer" class="hidden" style="margin: 10px 0;">
+            <video id="chatCameraVideo" autoplay playsinline></video>
+            <canvas id="chatCameraCanvas" class="hidden"></canvas>
+            <div style="display: flex; gap: 8px; margin-top: 8px; justify-content: flex-end; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline btn-sm" style="background: #fff;" onclick="switchChatCamera()">🔄 Flip Camera</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="captureChatCameraPhoto()">📸 Snap &amp; Attach</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="stopChatCamera()">✕ Close Camera</button>
+            </div>
+          </div>
+
+          <div id="chatImagePreviewBar" class="chat-img-preview hidden">
+            <span id="chatAttachedFileName">leaf_photo.jpg</span>
+            <button type="button" class="btn btn-sm btn-danger" onclick="clearChatImage()">✕ Remove</button>
+          </div>
+
+          <form class="chat-input-bar" onsubmit="handleChatSubmit(event)">
+            <button type="button" class="btn btn-outline btn-icon" onclick="startChatCamera()" title="Capture Leaf Photo with Camera">
+              📷
+            </button>
+            <label class="btn btn-outline btn-icon" title="Upload Leaf Image File">
+              📎
+              <input type="file" id="chatImageInput" accept="image/*" hidden onchange="handleChatImageSelect(event)" />
+            </label>
+            <button type="button" class="btn btn-outline btn-icon" onclick="startChatVoiceInput()" title="Speak into Chat">
+              🎙️
+            </button>
+            <input type="text" id="chatInput" placeholder="Ask AgroBot anything, snap 📷 or tap 🎙️ to speak..." />
+            <button type="submit" class="btn btn-primary">Send ➤</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MENU 3: FARMER DISEASE DETECTOR & GRAPH REPRESENTATION
+           ========================================================= -->
+      <section id="sec-disease" class="content-section hidden">
+        <div class="section-header">
+          <h2 data-i18n="nav_disease">🔬 Farmer Disease Detector &amp; Graph Representation</h2>
+          <p>Capture live front/back camera or upload a clear photo of an affected crop leaf to detect disease, treatment dosage, and visual severity/outbreak graphs.</p>
+        </div>
+
+        <div class="grid-2-col">
+          <div class="card">
+            <h3>1. Capture or Upload Crop Leaf Photo</h3>
+            <div class="form-group">
+              <label for="diseaseCropSelect">Select Crop Name</label>
+              <select id="diseaseCropSelect">
+                <option value="Tomato">Tomato (टमाटर)</option>
+                <option value="Potato">Potato (आलू)</option>
+                <option value="Cotton">Cotton (कपास)</option>
+                <option value="Soybean">Soybean (सोयाबीन)</option>
+                <option value="Wheat">Wheat (गेहूं)</option>
+                <option value="Rice">Rice / Paddy (धान)</option>
+                <option value="Onion">Onion (प्याज)</option>
+              </select>
+            </div>
+
+            <!-- LIVE CAMERA CONTROLS (FRONT & BACK) -->
+            <div style="display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+              <button type="button" id="openCameraBtn" class="btn btn-outline" onclick="startDiseaseCamera()">
+                📷 Open Live Camera
+              </button>
+              <button type="button" id="flipCameraBtn" class="btn btn-outline hidden" onclick="switchDiseaseCamera()">
+                🔄 Flip Camera
+              </button>
+              <button type="button" id="capturePhotoBtn" class="btn btn-primary hidden" onclick="captureLeafFromCamera()">
+                📸 Capture Leaf Photo
+              </button>
+              <button type="button" id="closeCameraBtn" class="btn btn-danger hidden" onclick="stopDiseaseCamera()">
+                ✕ Close Camera
+              </button>
+            </div>
+
+            <!-- LIVE WEBCAM / PHONE CAMERA STREAM -->
+            <div id="cameraContainer" class="hidden" style="margin-bottom: 12px;">
+              <video id="diseaseCameraVideo" autoplay playsinline></video>
+              <canvas id="diseaseCameraCanvas" class="hidden"></canvas>
+            </div>
+
+            <!-- FILE UPLOAD & SNAPSHOT PREVIEW BOX -->
+            <div class="upload-dropzone" onclick="document.getElementById('leafFileInput').click()">
+              <input type="file" id="leafFileInput" accept="image/*" hidden onchange="previewLeafImage(event)" />
+              <img id="leafPreviewImg" class="leaf-preview hidden" alt="Leaf Preview" />
+              <div id="uploadPlaceholder">
+                <div class="upload-icon">🌿📸</div>
+                <p><strong>Click to Upload Leaf Image from Device</strong></p>
+                <small>Supports JPG, PNG, WEBP — Or use Live Camera button above</small>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-full btn-lg" onclick="analyzeLeafDisease()">
+              🔍 Analyze Disease &amp; Generate Graphs
+            </button>
+          </div>
+
+          <div class="card" id="diseaseResultCard">
+            <h3>2. AI Pathology Diagnosis &amp; Cure</h3>
+            <div class="diagnosis-header">
+              <div>
+                <span class="badge badge-danger" id="diagSeverityBadge">Severity: 34% (Moderate)</span>
+                <h2 id="diagDiseaseName" class="diag-title">Early Blight (Alternaria solani)</h2>
+              </div>
+              <div class="confidence-pill">
+                <small>AI Confidence</small>
+                <strong id="diagConfidence">94.2%</strong>
+              </div>
+            </div>
+
+            <div class="remedy-box organic">
+              <h4>🌱 Organic Remedy (Jaivik Upchar)</h4>
+              <p id="diagOrganic">Spray Neem Oil (Azadirachtin 1500 ppm) @ 3 ml/liter water + Trichoderma viride bio-fungicide @ 5 g/liter every 7 days.</p>
+            </div>
+
+            <div class="remedy-box chemical">
+              <h4>🧪 Chemical Treatment &amp; Dosage</h4>
+              <p id="diagChemical">Apply Mancozeb 75% WP @ 2.5 g/liter OR Azoxystrobin 23% SC @ 1 ml/liter water (200 liters spray solution per acre).</p>
+            </div>
+
+            <div class="remedy-box prevention">
+              <h4>🛡️ Preventive Measures</h4>
+              <p id="diagPrevention">Remove lower infected leaves, avoid overhead sprinkler irrigation in evening, and follow 2-year crop rotation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2-col mt-20">
+          <div class="card">
+            <h3>Graph 1: Leaf Severity &amp; AI Confidence Breakdown</h3>
+            <p class="chart-sub">Visual proportion of infected leaf area vs healthy tissue &amp; detection certainty.</p>
+            <div class="chart-wrapper">
+              <canvas id="diseaseSeverityChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Graph 2: 6-Month Regional Disease Outbreak Trend</h3>
+            <p class="chart-sub">Historical monthly infection incidence (%) in your district for early spray planning.</p>
+            <div class="chart-wrapper">
+              <canvas id="diseaseTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MENU 4: CROP MARKET PRICES (COUNT + PRICE + MSP + CALCULATOR)
+           ========================================================= -->
+      <section id="sec-prices" class="content-section hidden">
+        <div class="section-header flex-between">
+          <div>
+            <h2 data-i18n="nav_prices">📊 Crop Market Prices &amp; Govt MSP Comparison</h2>
+            <p>Live Mandi rates compared against Government Minimum Support Price (MSP).</p>
+          </div>
+          <div class="crop-count-banner">
+            🌾 Total Crops Listed: <strong id="totalCropsBadge">14 Crops</strong>
+          </div>
+        </div>
+
+        <div class="filter-bar card">
+          <input type="text" id="cropSearchInput" placeholder="Search crop or mandi (e.g., Soybean, Nashik, Wheat)..." oninput="filterCropTable()" />
+          <select id="cropCategoryFilter" onchange="filterCropTable()">
+            <option value="ALL">All Categories (14)</option>
+            <option value="Cereals">Cereals (अनाज)</option>
+            <option value="Pulses">Pulses (दालें)</option>
+            <option value="Cash Crops">Cash Crops (नकदी फसलें)</option>
+            <option value="Vegetables">Vegetables (सब्जियां)</option>
+          </select>
+        </div>
+
+        <div class="card table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Crop Name</th>
+                <th>Category</th>
+                <th>Mandi Market</th>
+                <th>Current Price (₹/Quintal)</th>
+                <th>Price (₹/kg)</th>
+                <th>Govt MSP (₹/Quintal)</th>
+                <th>MSP Status</th>
+                <th>Daily Trend</th>
+              </tr>
+            </thead>
+            <tbody id="cropPriceTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card mt-20">
+          <h3>🧮 Interactive Harvest Earnings Calculator</h3>
+          <p class="chart-sub">Select your harvested crop and quantity in Quintals to calculate gross revenue and MSP gain/loss.</p>
+          <div class="form-grid-3 mt-10">
+            <div class="form-group">
+              <label for="calcCropSelect">Select Harvested Crop</label>
+              <select id="calcCropSelect" onchange="calculateHarvestEarnings()"></select>
+            </div>
+            <div class="form-group">
+              <label for="calcQuintals">Harvest Quantity (Quintals)</label>
+              <input type="number" id="calcQuintals" value="25" min="1" oninput="calculateHarvestEarnings()" />
+            </div>
+            <div class="form-group">
+              <label for="calcCostPerAcre">Est. Cultivation Cost (₹)</label>
+              <input type="number" id="calcCostPerAcre" value="32000" min="0" oninput="calculateHarvestEarnings()" />
+            </div>
+          </div>
+
+          <div class="calc-result-strip">
+            <div>
+              <small>Gross Mandi Revenue</small>
+              <strong id="calcGrossRevenue" class="text-green">₹1,22,250</strong>
+            </div>
+            <div>
+              <small>Difference vs Govt MSP</small>
+              <strong id="calcMspDiff">+₹4,750 Above MSP</strong>
+            </div>
+            <div>
+              <small>Estimated Net Profit</small>
+              <strong id="calcNetProfit">₹90,250</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MENU 5: WEATHER-BASED PROFITABLE CROP ADVISOR
+           ========================================================= -->
+      <section id="sec-weather-profit" class="content-section hidden">
+        <div class="section-header">
+          <h2 data-i18n="nav_weather">🌦️ Weather-Based Profitable Crop Advisor</h2>
+          <p>Enter local temperature, rainfall, humidity, and soil type to see which crop generates the highest net profit per acre.</p>
+        </div>
+
+        <div class="card">
+          <div class="form-grid-4">
+            <div class="form-group">
+              <label for="wpTemp">Temperature (°C)</label>
+              <input type="number" id="wpTemp" value="29" min="5" max="48" />
+            </div>
+            <div class="form-group">
+              <label for="wpRain">Expected Rainfall (mm)</label>
+              <input type="number" id="wpRain" value="120" min="0" max="1500" />
+            </div>
+            <div class="form-group">
+              <label for="wpHumidity">Humidity (%)</label>
+              <input type="number" id="wpHumidity" value="68" min="10" max="100" />
+            </div>
+            <div class="form-group">
+              <label for="wpSoil">Soil Type</label>
+              <select id="wpSoil">
+                <option value="Black Cotton">Black Cotton</option>
+                <option value="Alluvial">Alluvial</option>
+                <option value="Red Soil">Red Soil</option>
+                <option value="Loamy">Loamy</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="predictWeatherProfit()">
+            📈 Calculate Most Profitable Crops
+          </button>
+        </div>
+
+        <div id="topProfitWinnerBanner" class="winner-banner mt-20">
+          🏆 <strong>Highest Profit Crop: Soybean</strong> — Expected Net Profit: <strong>₹48,500 / Acre</strong> (Suitability Score: 96%)
+        </div>
+
+        <div class="grid-2-col mt-20">
+          <div class="card">
+            <h3>Net Profit Comparison (₹ / Acre) — Top 5 Crops</h3>
+            <div class="chart-wrapper">
+              <canvas id="weatherProfitChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card table-responsive">
+            <h3>Detailed Economics Breakdown (Per Acre)</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Rank &amp; Crop</th>
+                  <th>Yield (Qtl/Ac)</th>
+                  <th>Cost (₹)</th>
+                  <th>Net Profit (₹/Ac)</th>
+                  <th>Water Need</th>
+                </tr>
+              </thead>
+              <tbody id="weatherProfitTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MENU 6: SOIL & FERTILIZER DOSAGE CALCULATOR
+           ========================================================= -->
+      <section id="sec-fertilizer" class="content-section hidden">
+        <div class="section-header">
+          <h2 data-i18n="nav_fertilizer">🧪 Soil &amp; Fertilizer Dosage Calculator (NPK Bags)</h2>
+          <p>Calculate exact Urea (45 kg), DAP (50 kg), and MOP (50 kg) bags needed for your field size.</p>
+        </div>
+
+        <div class="grid-2-col">
+          <div class="card">
+            <h3>Enter Crop &amp; Land Details</h3>
+            <div class="form-group">
+              <label for="fertCrop">Select Crop</label>
+              <select id="fertCrop">
+                <option value="Wheat">Wheat (गेहूं)</option>
+                <option value="Rice">Rice / Paddy (धान)</option>
+                <option value="Soybean">Soybean (सोयाबीन)</option>
+                <option value="Cotton">Cotton (कपास)</option>
+                <option value="Sugarcane">Sugarcane (गन्ना)</option>
+                <option value="Tomato">Tomato (टमाटर)</option>
+                <option value="Onion">Onion (प्याज)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fertAcres">Land Size (Acres)</label>
+              <input type="number" id="fertAcres" value="4.0" step="0.5" min="0.5" />
+            </div>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="soilN">Soil N (kg/ha) Opt.</label>
+                <input type="number" id="soilN" placeholder="e.g., 240" />
+              </div>
+              <div class="form-group">
+                <label for="soilP">Soil P (kg/ha) Opt.</label>
+                <input type="number" id="soilP" placeholder="e.g., 18" />
+              </div>
+              <div class="form-group">
+                <label for="soilK">Soil K (kg/ha) Opt.</label>
+                <input type="number" id="soilK" placeholder="e.g., 210" />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-full btn-lg" onclick="calculateFertilizerBags()">
+              Calculate Fertilizer Bags &amp; Cost
+            </button>
+          </div>
+
+          <div class="card">
+            <h3>Recommended Fertilizer Bags &amp; Cost</h3>
+            <div class="bag-cards">
+              <div class="bag-card">
+                <span>Urea (45 kg Bag)</span>
+                <strong id="resUreaBags">6.5 Bags</strong>
+                <small>₹266 / bag (Subsidized)</small>
+              </div>
+              <div class="bag-card">
+                <span>DAP (50 kg Bag)</span>
+                <strong id="resDapBags">4.0 Bags</strong>
+                <small>₹1,350 / bag</small>
+              </div>
+              <div class="bag-card">
+                <span>MOP (50 kg Bag)</span>
+                <strong id="resMopBags">2.5 Bags</strong>
+                <small>₹1,700 / bag</small>
+              </div>
+            </div>
+            <div class="winner-banner mt-20">
+              💰 Total Estimated Fertilizer Cost: <strong id="resTotalFertCost">₹11,379</strong>
+            </div>
+            <p class="mt-10" id="resFertAdvice">
+              <strong>Application Split:</strong> Apply 100% DAP + 100% MOP + 50% Urea as basal dose at sowing, and remaining 50% Urea at 30 days after sowing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MENU 7: GOVT SCHEMES & CROP INSURANCE HUB (INTERACTIVE)
+           ========================================================= -->
+      <section id="sec-schemes" class="content-section hidden">
+        <div class="section-header">
+          <h2 data-i18n="nav_schemes">🏛️ Government Schemes &amp; Crop Insurance Hub</h2>
+          <p>Click any scheme card below to check eligibility, required documents, or open the official government portal.</p>
+        </div>
+
+        <!-- 3-Click Eligibility Checker -->
+        <div class="card mb-20">
+          <h3>✅ Quick 3-Click Scheme Eligibility Checker</h3>
+          <div class="form-grid-3 mt-10">
+            <div class="form-group">
+              <label for="eligLandOwnership">1. Land Ownership Status</label>
+              <select id="eligLandOwnership">
+                <option value="owner">Own Cultivable Land (7/12 / Khasra)</option>
+                <option value="tenant">Tenant / Sharecropper Farmer</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="eligAadhaarBank">2. Aadhaar-Seeded Bank Account?</label>
+              <select id="eligAadhaarBank">
+                <option value="yes">Yes, Active &amp; Linked</option>
+                <option value="no">Not Linked Yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="eligGoal">3. Primary Requirement</label>
+              <select id="eligGoal">
+                <option value="all">Show All Eligible Schemes</option>
+                <option value="income">Direct Income Support (₹6,000/yr)</option>
+                <option value="insurance">Crop Loss / Weather Insurance</option>
+                <option value="loan">Low-Interest Crop Loan (4%)</option>
+                <option value="soil">Free Soil Health Card Testing</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="filterGovtSchemesInline()">Check My Eligibility</button>
+          <div id="eligibilityResultBox" class="winner-banner mt-10 hidden"></div>
+        </div>
+
+        <!-- Interactive Schemes Directory Cards -->
+        <div id="schemesListContainer" class="quick-grid"></div>
+      </section>
+
+      <!-- =========================================================
+           MENU 8: COMPREHENSIVE HELP MENU (STEP-BY-STEP STATEMENTS)
+           ========================================================= -->
+      <section id="sec-help" class="content-section hidden">
+        <div class="section-header">
+          <h2 data-i18n="nav_help">📘 Complete Help Guide — Step-by-Step Instructions</h2>
+          <p>Follow these numbered step-by-step statements to operate every feature of Agro AI effortlessly.</p>
+        </div>
+
+        <div id="helpCardsContainer" class="help-grid"></div>
+      </section>
+
+      <!-- =========================================================
+           MENU 9: SETTINGS MENU (MULTILANGUAGE & PROFILE)
+           ========================================================= -->
+      <section id="sec-settings" class="content-section hidden">
+        <div class="section-header">
+          <h2 data-i18n="nav_settings">⚙️ Settings — Multilanguage &amp; Farm Profile</h2>
+          <p>Switch application language or update your district, land size, and soil type.</p>
+        </div>
+
+        <div class="grid-2-col">
+          <div class="card">
+            <h3>🌐 Language &amp; Accessibility Preferences</h3>
+            <div class="form-group">
+              <label for="settingsLangSelect">Select Application &amp; Voice Language</label>
+              <select id="settingsLangSelect" onchange="changeAppLanguage(this.value)">
+                <option value="en">English (India)</option>
+                <option value="hi">हिंदी (Hindi)</option>
+                <option value="mr">मराठी (Marathi)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Outdoor Sunlight High-Contrast Mode</label>
+              <button type="button" class="btn btn-outline btn-full" onclick="toggleHighContrast()">
+                ☀️ Toggle Sunlight High-Contrast Theme
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>👨‍🌾 Update Farmer Profile</h3>
+            <form onsubmit="saveFarmerSettings(event)">
+              <div class="form-group">
+                <label for="setFullName">Full Name</label>
+                <input type="text" id="setFullName" required />
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="setDistrict">District / Village</label>
+                  <input type="text" id="setDistrict" required />
+                </div>
+                <div class="form-group">
+                  <label for="setLandArea">Land Size (Acres)</label>
+                  <input type="number" id="setLandArea" step="0.5" min="0.5" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="setSoilType">Primary Soil Type</label>
+                <select id="setSoilType">
+                  <option value="Black Cotton">Black Cotton</option>
+                  <option value="Alluvial">Alluvial</option>
+                  <option value="Red Soil">Red Soil</option>
+                  <option value="Loamy">Loamy</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">💾 Save Profile Changes</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- GLOBAL FLOATING MICROPHONE & QUICK CHAT BUTTONS -->
+  <div class="floating-controls">
+    <div id="voiceToast" class="voice-toast hidden">🎙️ Listening... Speak now</div>
+    <button class="fab-btn fab-chat" onclick="navigateTo('sec-chatbot')" title="Open AgroBot AI Chat">
+      🤖
+    </button>
+    <button id="globalMicBtn" class="fab-btn fab-mic" onclick="startGlobalVoiceAssistant()" title="Global Voice Assistant">
+      🎙️
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agro AI — Smart Farming Portal | Register & Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-wrapper">
+    <!-- Left Branding Panel -->
+    <section class="auth-brand-panel">
+      <div class="brand-badge">🌾 Made for Indian Farmers</div>
+      <h1>Agro AI</h1>
+      <p class="brand-tagline">
+        AI Crop Disease Detection, Live Mandi Prices &amp; MSP Tracker, Weather-Based Profit Advisor, and Multilingual Voice Assistant.
+      </p>
+      <ul class="brand-highlights">
+        <li>✅ Instant Leaf Disease Diagnosis with Severity &amp; Outbreak Graphs</li>
+        <li>✅ Live Mandi Prices vs Govt MSP + Harvest Profit Calculator</li>
+        <li>✅ Weather-Based Highest Profit Crop Recommendation</li>
+        <li>✅ Hands-Free Voice Assistant in English, हिंदी &amp; मराठी</li>
+      </ul>
+      <div class="auth-lang-bar">
+        <label for="authLangSelect">Language / भाषा:</label>
+        <select id="authLangSelect" onchange="switchAuthLanguage(this.value)">
+          <option value="en">English</option>
+          <option value="hi">हिंदी (Hindi)</option>
+          <option value="mr">मराठी (Marathi)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Right Auth Forms Panel -->
+    <section class="auth-form-panel">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" onclick="toggleAuthTab('login')">Farmer Login</button>
+        <button id="tabRegister" class="auth-tab" onclick="toggleAuthTab('register')">New Farmer Register</button>
+      </div>
+
+      <div id="authAlert" class="alert-box hidden"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+        <h2>Welcome Back, Kisan!</h2>
+        <p class="form-sub">Login to open your personalized farm dashboard.</p>
+
+        <div class="form-group">
+          <label for="loginIdentifier">Mobile Number or Email *</label>
+          <input type="text" id="loginIdentifier" placeholder="Mobile number or email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password *</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          Login &amp; Open Dashboard →
+        </button>
+
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <h2>Create Farmer Account</h2>
+        <p class="form-sub">Register once to get customized soil, weather &amp; mandi insights.</p>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="regName">Full Name *</label>
+            <input type="text" id="regName" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="regIdentifier">Mobile Number / Email *</label>
+            <input type="text" id="regIdentifier" placeholder="Your mobile number or email" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="regState">State *</label>
+            <select id="regState" required>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Telangana">Telangana</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regDistrict">District / Village *</label>
+            <input type="text" id="regDistrict" placeholder="e.g., Nashik / Baramati" required />
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="regLandArea">Land Area (Acres) *</label>
+            <input type="number" id="regLandArea" step="0.5" min="0.5" value="4.0" required />
+          </div>
+          <div class="form-group">
+            <label for="regSoilType">Primary Soil Type *</label>
+            <select id="regSoilType" required>
+              <option value="Black Cotton">Black Cotton (Regur)</option>
+              <option value="Alluvial">Alluvial Soil</option>
+              <option value="Red Soil">Red Soil</option>
+              <option value="Loamy">Loamy Soil</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regLanguage">Preferred Language *</label>
+            <select id="regLanguage" required>
+              <option value="en">English</option>
+              <option value="hi">हिंदी (Hindi)</option>
+              <option value="mr">मराठी (Marathi)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Create Password *</label>
+          <input type="password" id="regPassword" minlength="4" placeholder="Minimum 4 characters" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          Complete Registration &amp; Open Page →
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

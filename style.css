@@ -1,0 +1,1100 @@
+/* ==========================================================================
+   AGRO AI — AGRICULTURAL DESIGN SYSTEM & OUTDOOR SUNLIGHT HIGH-CONTRAST
+   ========================================================================== */
+:root {
+  --primary: #1b6b3a;
+  --primary-dark: #114726;
+  --primary-light: #e7f5ec;
+  --accent: #d97706;
+  --bg-main: #f4f7f2;
+  --bg-card: #ffffff;
+  --text-main: #1a241d;
+  --text-muted: #526358;
+  --border: #d5e0d8;
+  --danger: #c81e1e;
+  --danger-bg: #fde8e8;
+  --success: #0e7a3a;
+  --success-bg: #def7ec;
+  --shadow: 0 4px 14px rgba(17, 71, 38, 0.08);
+  --radius: 12px;
+}
+
+/* Outdoor Sunlight High-Contrast Theme */
+body.high-contrast {
+  --primary: #000000;
+  --primary-dark: #000000;
+  --primary-light: #fff200;
+  --accent: #000000;
+  --bg-main: #ffffff;
+  --bg-card: #ffffff;
+  --text-main: #000000;
+  --text-muted: #111111;
+  --border: #000000;
+  --shadow: none;
+}
+
+body.high-contrast .card,
+body.high-contrast .kpi-card,
+body.high-contrast .feature-card,
+body.high-contrast .topbar,
+body.high-contrast .sidebar {
+  border: 2px solid #000000 !important;
+}
+
+body.high-contrast .btn-primary {
+  background: #000000 !important;
+  color: #fff200 !important;
+  border: 2px solid #000000 !important;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   BUTTONS & FORM CONTROLS
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-outline {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.btn-lg {
+  padding: 13px 22px;
+  font-size: 1.02rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-icon {
+  padding: 10px 14px;
+  font-size: 1.15rem;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  color: var(--text-main);
+}
+
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.form-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ==========================================================================
+   AUTH PAGE (index.html)
+   ========================================================================== */
+.auth-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #134e2a 0%, #247a43 100%);
+  padding: 20px;
+}
+
+.auth-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  max-width: 1060px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.auth-brand-panel {
+  background: linear-gradient(160deg, #0f3d21 0%, #1b6b3a 100%);
+  color: #ffffff;
+  padding: 40px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.auth-brand-panel h1 {
+  font-size: 2.6rem;
+  margin: 14px 0 10px;
+}
+
+.brand-tagline {
+  font-size: 1.02rem;
+  opacity: 0.92;
+  margin-bottom: 20px;
+}
+
+.brand-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.auth-lang-bar {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.auth-lang-bar label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+.auth-form-panel {
+  padding: 36px 40px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #eef3ef;
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+
+.auth-tab {
+  padding: 10px;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.auth-tab.active {
+  background: #ffffff;
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.auth-form h2 {
+  font-size: 1.55rem;
+  margin-bottom: 4px;
+}
+
+.form-sub {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 18px;
+}
+
+.alert-box {
+  padding: 11px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.alert-box.success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.demo-login-box {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   DASHBOARD LAYOUT (dashboard.html)
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  font-size: 1.4rem;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+}
+
+.logo-box strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+.logo-box small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.farmer-context-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.context-pill {
+  background: var(--primary-light);
+  color: var(--text-main);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-select {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  min-height: calc(100vh - 62px);
+}
+
+.sidebar {
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.nav-item:hover {
+  background: var(--primary-light);
+}
+
+.nav-item.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.sidebar-mic-card {
+  background: var(--primary-light);
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+.sidebar-mic-card small {
+  display: block;
+  margin: 4px 0 10px;
+  color: var(--text-muted);
+}
+
+.main-content {
+  padding: 22px 26px 90px;
+  max-width: 1360px;
+  width: 100%;
+}
+
+/* KPI Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.kpi-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  display: block;
+  font-size: 1.25rem;
+  margin: 4px 0;
+}
+
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.text-green {
+  color: var(--success);
+}
+
+.text-red {
+  color: var(--danger);
+}
+
+/* Cards & Grids */
+.section-header {
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.section-header p {
+  color: var(--text-muted);
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.grid-2-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 16px;
+}
+
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.2s;
+}
+
+.feature-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.fc-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.feature-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.feature-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.fc-link {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mb-20 { margin-bottom: 20px; }
+
+/* ==========================================================================
+   CHATBOT (AgroBot)
+   ========================================================================== */
+.chat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid var(--border);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.chat-messages {
+  height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  background: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.chat-msg {
+  display: flex;
+}
+
+.chat-msg.user {
+  justify-content: flex-end;
+}
+
+.msg-bubble {
+  max-width: 78%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.94rem;
+}
+
+.chat-msg.user .msg-bubble {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.msg-actions {
+  margin-top: 8px;
+}
+
+.btn-speak {
+  background: var(--primary-light);
+  border: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--primary-dark);
+}
+
+.chat-img-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary-light);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ==========================================================================
+   LIVE CAMERA CONTAINERS & CAPTURE CONTROLS (DISEASE DETECTOR & AGROBOT)
+   ========================================================================== */
+#cameraContainer,
+#chatCameraContainer {
+  position: relative;
+  background: #0f172a;
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+#diseaseCameraVideo,
+#chatCameraVideo {
+  width: 100%;
+  border-radius: 8px;
+  background: #000000;
+  object-fit: cover;
+  display: block;
+}
+
+#diseaseCameraVideo {
+  max-height: 290px;
+}
+
+#chatCameraVideo {
+  max-height: 230px;
+}
+
+#openCameraBtn,
+#flipCameraBtn {
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+#openCameraBtn:hover,
+#flipCameraBtn:hover {
+  background: var(--primary-light);
+}
+
+#capturePhotoBtn {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(27, 107, 58, 0.3);
+}
+
+#capturePhotoBtn:hover {
+  background: var(--primary-dark);
+}
+
+body.high-contrast #cameraContainer,
+body.high-contrast #chatCameraContainer {
+  border: 3px solid #fff200 !important;
+  background: #000000 !important;
+}
+
+body.high-contrast #openCameraBtn,
+body.high-contrast #flipCameraBtn {
+  background: #000000 !important;
+  color: #fff200 !important;
+  border-color: #000000 !important;
+}
+
+/* ==========================================================================
+   DISEASE DETECTOR & CHARTS
+   ========================================================================== */
+.upload-dropzone {
+  border: 2px dashed var(--primary);
+  border-radius: 12px;
+  padding: 26px 16px;
+  text-align: center;
+  background: var(--primary-light);
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+
+.upload-icon {
+  font-size: 2.3rem;
+  margin-bottom: 8px;
+}
+
+.leaf-preview {
+  max-height: 190px;
+  border-radius: 10px;
+  margin: 0 auto;
+  display: block;
+}
+
+.diagnosis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.diag-title {
+  font-size: 1.25rem;
+  margin-top: 6px;
+}
+
+.confidence-pill {
+  background: var(--primary-light);
+  padding: 8px 14px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.confidence-pill small {
+  display: block;
+  font-size: 0.75rem;
+}
+
+.confidence-pill strong {
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+.remedy-box {
+  padding: 12px 14px;
+  border-radius: 9px;
+  margin-bottom: 10px;
+  border-left: 4px solid var(--primary);
+  background: var(--bg-main);
+}
+
+.remedy-box.chemical {
+  border-left-color: var(--accent);
+}
+
+.remedy-box.prevention {
+  border-left-color: #2563eb;
+}
+
+.remedy-box h4 {
+  font-size: 0.94rem;
+  margin-bottom: 4px;
+}
+
+.remedy-box p {
+  font-size: 0.9rem;
+}
+
+.chart-sub {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   CROP PRICES TABLE & CALCULATOR
+   ========================================================================== */
+.crop-count-banner {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 1rem;
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.data-table th, .data-table td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table th {
+  background: var(--primary-light);
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.calc-result-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  background: var(--primary-light);
+  padding: 16px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.calc-result-strip small {
+  display: block;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.calc-result-strip strong {
+  font-size: 1.3rem;
+}
+
+/* ==========================================================================
+   WEATHER WINNER, FERTILIZER BAGS & HELP CARDS
+   ========================================================================== */
+.winner-banner {
+  background: var(--success-bg);
+  border: 1.5px solid var(--success);
+  color: #094c25;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 1.02rem;
+}
+
+.bag-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.bag-card {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.bag-card span {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.bag-card strong {
+  display: block;
+  font-size: 1.35rem;
+  color: var(--primary);
+  margin: 5px 0;
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+}
+
+.help-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.help-card h3 {
+  color: var(--primary);
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.help-steps-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.93rem;
+}
+
+/* ==========================================================================
+   GLOBAL FLOATING MICROPHONE & CHAT BUTTONS
+   ========================================================================== */
+.floating-controls {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 100;
+}
+
+.fab-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.55rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.fab-btn:hover {
+  transform: scale(1.07);
+}
+
+.fab-chat {
+  background: #ffffff;
+  border: 2px solid var(--primary);
+}
+
+.fab-mic {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.fab-mic.listening {
+  background: var(--danger);
+  animation: pulseMic 1.1s infinite;
+}
+
+.voice-toast {
+  background: #111827;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes pulseMic {
+  0% { box-shadow: 0 0 0 0 rgba(200, 30, 30, 0.7); }
+  70% { box-shadow: 0 0 0 16px rgba(200, 30, 30, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 30, 30, 0); }
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 960px) {
+  .auth-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+  .mobile-menu-btn {
+    display: inline-block;
+  }
+  .sidebar {
+    display: none;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 270px;
+    height: calc(100vh - 60px);
+    z-index: 60;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+  }
+  .sidebar.open {
+    display: flex;
+  }
+  .kpi-strip, .grid-2-col, .form-grid-4, .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .farmer-context-strip {
+    display: none;
+  }
+  #diseaseCameraVideo {
+    max-height: 240px;
+  }
+  #chatCameraVideo {
+    max-height: 190px;
+  }
+  #openCameraBtn,
+  #flipCameraBtn,
+  #capturePhotoBtn,
+  #closeCameraBtn {
+    flex: 1 1 auto;
+  }
+}
